@@ -1,0 +1,295 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/schemas/decision-record.schema.json",
+  "title": "ADIV decision record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "synthetic_notice",
+    "record_id",
+    "decision_type",
+    "site_scope",
+    "created_at",
+    "authority",
+    "disposition",
+    "implementation",
+    "verification"
+  ],
+  "properties": {
+    "synthetic_notice": {
+      "type": "string",
+      "minLength": 1
+    },
+    "record_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "decision_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "site_scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "proposer",
+        "boundary_id",
+        "boundary_version",
+        "allowed",
+        "checked_at",
+        "safety_relevant",
+        "execution_mode"
+      ],
+      "properties": {
+        "proposer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "boundary_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "boundary_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "allowed": {
+          "type": "boolean"
+        },
+        "checked_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "safety_relevant": {
+          "type": "boolean"
+        },
+        "execution_mode": {
+          "enum": [
+            "autonomous_recommendation",
+            "human_approval",
+            "blocked"
+          ]
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "disposition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "deciding_role",
+        "reason",
+        "approval_deadline",
+        "decided_at",
+        "decided_action",
+        "escalated_at"
+      ],
+      "properties": {
+        "value": {
+          "enum": [
+            "pending",
+            "accept",
+            "reject",
+            "modify",
+            "defer",
+            "escalated"
+          ]
+        },
+        "deciding_role": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "approval_deadline": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "decided_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "decided_action": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "escalated_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "escalation_target_role": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "implementation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "action_taken",
+        "implementing_role",
+        "implemented_at",
+        "deviation"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "pending",
+            "completed",
+            "deviation",
+            "blocked",
+            "not_implemented"
+          ]
+        },
+        "action_taken": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "implementing_role": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "implemented_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "deviation": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "expected_outcome",
+        "observed_outcome",
+        "verifier_role",
+        "verified_at",
+        "closed",
+        "corrective_action"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "pending",
+            "pass",
+            "fail",
+            "reopened"
+          ]
+        },
+        "expected_outcome": {
+          "type": "string",
+          "minLength": 1
+        },
+        "observed_outcome": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "verifier_role": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "verified_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "closed": {
+          "type": "boolean"
+        },
+        "corrective_action": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "authority": {
+            "properties": {
+              "safety_relevant": {
+                "const": true
+              }
+            },
+            "required": [
+              "safety_relevant"
+            ]
+          }
+        },
+        "required": [
+          "authority"
+        ]
+      },
+      "then": {
+        "properties": {
+          "authority": {
+            "properties": {
+              "execution_mode": {
+                "enum": [
+                  "human_approval",
+                  "blocked"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/schemas/autonomy-boundary.schema.json",
+  "title": "Autonomy boundary record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "synthetic_notice",
+    "boundary_id",
+    "boundary_version",
+    "decision_type",
+    "site_scope",
+    "zone",
+    "proposer",
+    "approver_role",
+    "stop_roles",
+    "confidence_threshold",
+    "impact_limit",
+    "evidence_required",
+    "approval_time_limit_minutes",
+    "verification_window_minutes",
+    "effective_from",
+    "expires_at",
+    "review_date",
+    "owner_role",
+    "safety_rule"
+  ],
+  "properties": {
+    "synthetic_notice": {
+      "type": "string",
+      "minLength": 1
+    },
+    "boundary_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "boundary_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "decision_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "site_scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "zone": {
+      "enum": [
+        "autonomous",
+        "approval_required",
+        "never_automated"
+      ]
+    },
+    "proposer": {
+      "type": "string",
+      "minLength": 1
+    },
+    "approver_role": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "stop_roles": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "confidence_threshold": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "impact_limit": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "unit",
+        "value"
+      ],
+      "properties": {
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "evidence_required": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "approval_time_limit_minutes": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "verification_window_minutes": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "effective_from": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "review_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "owner_role": {
+      "type": "string",
+      "minLength": 1
+    },
+    "safety_rule": {
+      "const": "human_approval_only"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "zone": {
+            "const": "autonomous"
+          }
+        },
+        "required": [
+          "zone"
+        ]
+      },
+      "then": {
+        "properties": {
+          "approver_role": {
+            "type": "null"
+          },
+          "confidence_threshold": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "zone": {
+            "enum": [
+              "approval_required",
+              "never_automated"
+            ]
+          }
+        },
+        "required": [
+          "zone"
+        ]
+      },
+      "then": {
+        "properties": {
+          "approver_role": {
+            "type": "string",
+            "minLength": 1
+          },
+          "confidence_threshold": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  ]
+}
