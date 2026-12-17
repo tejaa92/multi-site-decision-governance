@@ -4,62 +4,85 @@ A small, practical toolkit for governing operational recommendations across mult
 
 ## Why this exists
 
-Plants are adding systems that recommend actions: schedule changes, maintenance calls, quality holds, material moves. The recommendation is the easy part. The hard part is governance. When a recommendation crosses sites, shifts, and systems, four questions decide whether it helps or hurts:
+Plants are adding systems that recommend actions: schedule changes, maintenance calls, quality holds, and material moves. The recommendation is the easy part. The hard part is governance. When a recommendation crosses sites, shifts, and systems, four questions decide whether it helps or hurts:
 
-1. Was it made by someone or something allowed to make it?
-2. Did a named human role actually decide?
-3. Was the decided action the action taken?
-4. Did anyone check the result?
+1. Was it proposed within a current, permitted authority boundary?
+2. Did a named human role make the required disposition?
+3. Was the action taken the action that was decided, or was a deviation recorded?
+4. Was the outcome checked, with failure or reopening kept visible?
 
-This toolkit turns those four questions into records a team can keep, review, and improve.
+This toolkit turns those questions into records a team can keep, review, and improve.
 
 ## The ADIV gates
 
-Every governed decision passes four gates on a single record:
+Every governed decision is tracked through four gates on one record:
 
-- Authority: the proposer, human or system, was allowed to propose this decision type, at this scope, under a current autonomy boundary.
-- Disposition: a named human role accepted, rejected, modified, or deferred the recommendation, inside the time limit, with a reason.
-- Implementation: the decided action was carried out as decided, or the deviation was recorded.
-- Verification: the observed outcome was checked against the expected outcome, and the record was closed or reopened.
+- **Authority:** the proposer and execution mode were permitted for this decision type, site scope, boundary version, and time. Safety-relevant decisions require human approval or must be blocked.
+- **Disposition:** a named human role accepted, rejected, modified, deferred, or escalated the recommendation, with a reason and timestamp. This human disposition is required before implementation in every zone; `autonomous` describes recommendation generation, not unattended machine actuation. For acceptance or modification, the final authorized `decided_action` is recorded separately.
+- **Implementation:** the action taken is compared with the decided action. Any difference is explicitly recorded as a deviation.
+- **Verification:** the observed outcome is checked against the expected outcome. A pass may close a completed record; failure or reopening remains visible with corrective action.
 
-A recommendation is not done when it is issued. It is done when all four gates pass.
+A structurally valid record may document a failed or pending gate. The validator must not reject an honest failure simply because the decision did not pass. A recommendation is complete only when all four gates support closure.
 
 ## What is in here
 
-- docs/adiv-gates.md: the four gates, with entry and exit evidence for each.
-- docs/decision-rights.md: how to build a decision-rights table with one approver, a separate stop right, and a time limit that escalates instead of auto-approving.
-- docs/escalation-triggers.md: trigger patterns for low confidence, high impact, repeated recommendations, missing evidence, expired approvals, and conflicting recommendations.
-- docs/autonomy-boundaries.md: three zones, autonomous, approval required, and never automated, and how a boundary is set and reviewed.
-- schema/: JSON Schemas for an autonomy boundary record and an ADIV decision record.
-- templates/: blank decision-rights and escalation log templates.
-- examples/: worked examples. Every example is synthetic. The plants, products, and numbers are invented and are not drawn from any real operation.
-- tools/validate.py: a small validator, standard library only, that checks boundary and decision records against the schemas.
+- `docs/adiv-gates.md`: gate evidence, record states, and closure conditions.
+- `docs/decision-rights.md`: one accountable approver, separate stop authority, and escalation rules.
+- `docs/escalation-triggers.md`: triggers for low confidence, high impact, repeated recommendations, missing evidence, expired approvals, conflicting recommendations, and implementation/verification failures.
+- `docs/autonomy-boundaries.md`: autonomous, approval-required, and never-automated zones, including version and safety rules.
+- `docs/rollout-wave-checklist.md`: a synthetic rollout-readiness checklist.
+- `docs/adoption-reporting.md`: the distinction between interest and real use.
+- `schema/`: JSON Schemas for autonomy-boundary and ADIV decision records.
+- `templates/`: blank decision-rights, escalation, and ADIV checklist CSVs.
+- `examples/`: worked examples. Every example is synthetic; plants, roles, actions, dates, and numbers are invented.
+- `tools/validate.py`: a standard-library validator that checks the repository schemas and additional cross-field governance rules.
+- `tests/`: positive and adversarial validator tests.
 
 ## Three rules that do not bend
 
-1. Autonomy never removes the human stop. Every boundary names roles that can halt the action at any point.
-2. A time limit expiry escalates to a human. It never auto-approves.
-3. Safety-relevant decisions always go to a human. There is no confidence threshold for safety.
+1. Autonomy never removes the human stop. Every boundary names one or more roles that can halt the action at any point.
+2. A time-limit expiry escalates to a human. It never auto-approves.
+3. Safety-relevant decisions always require human approval or are blocked. No confidence threshold overrides this rule.
+
+The current ADIV model requires human disposition before implementation for every decision. Its `autonomous` zone permits autonomous recommendation generation within a boundary; it does not authorize unattended operational actuation.
 
 ## What this is not
 
-This toolkit is not a safety system, not a control system, and not a substitute for site safety, quality, or regulatory procedures. It does not connect to any plant system and it does not issue commands. It is a governance record-keeping method that sits beside the systems a site already runs.
+This toolkit is not a safety system, a control system, or a substitute for site safety, quality, or regulatory procedures. It does not connect to any plant system, issue commands, send notifications, run escalation timers, authenticate roles, or independently verify operational evidence. It is a governance record-keeping method intended to sit beside systems a site already runs.
+
+The schemas and validator check record structure and selected consistency rules. They do not prove that a boundary was genuinely approved or current, that a role holder had real-world authority, that evidence is truthful, or that a recommendation is safe or effective. Those determinations remain with the organisation's established governance and site procedures.
 
 ## Using it
 
-Start with one decision type at one site. Fill one row of the decision-rights table. Write one autonomy boundary record and validate it:
+Start with one decision type at one site. Fill one row of the decision-rights table. Write a versioned autonomy-boundary record and validate it:
 
-    python tools/validate.py examples/synthetic-plant-b-autonomy-boundary.json
+```bash
+python3 tools/validate.py examples/synthetic-plant-b-autonomy-boundary.json
+```
 
-Run it for a month. Review the records that failed a gate. Those records are the value.
+Validate a decision record:
+
+```bash
+python3 tools/validate.py examples/synthetic-plant-a-decision-record.json
+```
+
+Run the test suite:
+
+```bash
+python3 -m unittest discover -s tests -v
+# or, if pytest is installed:
+python3 -m pytest tests/
+```
+
+Run the process for a month and review records that failed or remained pending at a gate. Those records reveal where authority, decision rights, implementation, or verification need attention.
 
 ## Reporting adoption
 
-If your organisation uses the gates, the table, or the schema in real decisions, an adoption report through the issue template is welcome. Downloads and stars are interest. Adoption is real use over time, and that distinction matters here.
+If your organisation uses the gates, table, or schema in real decisions, an adoption report through the issue template is welcome. Downloads, stars, and forks indicate interest, not adoption. Adoption means real use over time, reported voluntarily by the adopting organisation.
 
 ## Contributing
 
-Contributions are welcome. Please never include real operational data, site names, or internal documents in issues or pull requests. Synthetic examples only.
+Contributions are welcome. Please never include real operational data, site names, employer/client names, internal documents, thresholds, or incident details in issues or pull requests. Synthetic examples only.
 
 ## Author and disclosure
 
@@ -67,4 +90,4 @@ Written by Surya Teja Chayanam, a practitioner working on enterprise-to-operatio
 
 ## Licence
 
-Apache License 2.0. See the LICENSE file. Copyright 2026 Surya Teja Chayanam.
+Apache License 2.0. See `LICENSE`. Copyright 2026 Surya Teja Chayanam.
