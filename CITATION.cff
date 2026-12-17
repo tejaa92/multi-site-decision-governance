@@ -7,4 +7,5 @@ license: Apache-2.0
 authors:
   - family-names: Chayanam
     given-names: Surya Teja
+    orcid: "https://orcid.org/0009-0006-1284-0770"
 abstract: "Generic decision-rights and ADIV (Authority, Disposition, Implementation, Verification) templates with synthetic examples only. No deployment or adoption is claimed."
