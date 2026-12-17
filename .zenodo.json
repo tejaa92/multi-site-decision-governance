@@ -1,0 +1,18 @@
+{
+  "title": "Multi-Site Decision Governance",
+  "upload_type": "software",
+  "description": "Generic decision-rights and ADIV (Authority, Disposition, Implementation, Verification) templates with synthetic examples only. No deployment or adoption is claimed.",
+  "creators": [
+    {
+      "name": "Chayanam, Surya Teja",
+      "orcid": "0009-0006-1284-0770"
+    }
+  ],
+  "license": "apache-2.0",
+  "version": "0.1.1",
+  "keywords": [
+    "ADIV",
+    "decision governance",
+    "decision rights"
+  ]
+}
