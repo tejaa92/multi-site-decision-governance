@@ -1,7 +1,7 @@
 {
   "title": "Multi-Site Decision Governance",
   "upload_type": "software",
-  "description": "Generic decision-rights and ADIV (Authority, Disposition, Implementation, Verification) templates with synthetic examples only. No deployment or adoption is claimed.",
+  "description": "Generic decision-rights and ADIV (Authority, Disposition, Implementation, Verification) templates with synthetic examples.",
   "creators": [
     {
       "name": "Chayanam, Surya Teja",
@@ -13,6 +13,28 @@
   "keywords": [
     "ADIV",
     "decision governance",
-    "decision rights"
+    "decision rights",
+    "multi-site decision governance",
+    "decision traceability",
+    "exception management",
+    "Andon",
+    "industrial IoT",
+    "deployment planning",
+    "rollout sequencing",
+    "synthetic datasets"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25312430",
+      "relation": "references",
+      "resource_type": "dataset",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.23648012",
+      "relation": "references",
+      "resource_type": "dataset",
+      "scheme": "doi"
+    }
   ]
 }
