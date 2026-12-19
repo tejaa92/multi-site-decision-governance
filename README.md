@@ -91,3 +91,30 @@ Written by Surya Teja Chayanam, a practitioner working on enterprise-to-operatio
 ## Licence
 
 Apache License 2.0. See `LICENSE`. Copyright 2026 Surya Teja Chayanam.
+
+## Citation
+
+If you use this software, please cite it as:
+
+> Chayanam, Surya Teja (2026). *Multi-Site Decision Governance* (Version 0.1.1) [Software]. Zenodo. https://doi.org/10.5281/zenodo.25316555
+
+Author ORCID: [0009-0006-1284-0770](https://orcid.org/0009-0006-1284-0770)
+
+```bibtex
+@software{chayanam_2026_multi_site_decision_governance,
+  author    = {Chayanam, Surya Teja},
+  title     = {Multi-Site Decision Governance},
+  version   = {0.1.1},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25316555},
+  url       = {https://doi.org/10.5281/zenodo.25316555}
+}
+```
+
+Machine-readable citation metadata is available in [`CITATION.cff`](CITATION.cff).
+
+### Related datasets
+
+- Chayanam, Surya Teja (2026). *ANDONLIFE-6000: A Synthetic Andon Event-Lifecycle Dataset for Exception-Management Research* [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25312430
+- Chayanam, Surya Teja (2026). *SYNDEPLOY-240: A Synthetic Multi-Site Industrial IoT Deployment Planning Dataset for Rollout Sequencing Research* [Data set]. Zenodo. https://doi.org/10.5281/zenodo.23648012
