@@ -1,11 +1,53 @@
 cff-version: 1.2.0
-message: "If you use this toolkit, please cite it as below."
+message: "If you use this software, please cite it using the metadata from this file."
 title: "Multi-Site Decision Governance"
-version: 0.1.1
-date-released: "2026-12-16"
-license: Apache-2.0
+abstract: "Generic decision-rights and ADIV (Authority, Disposition, Implementation, Verification) templates with synthetic examples."
 authors:
-  - family-names: Chayanam
-    given-names: Surya Teja
+  - given-names: "Surya Teja"
+    family-names: "Chayanam"
     orcid: "https://orcid.org/0009-0006-1284-0770"
-abstract: "Generic decision-rights and ADIV (Authority, Disposition, Implementation, Verification) templates with synthetic examples only. No deployment or adoption is claimed."
+version: "0.1.1"
+date-released: "2026-12-16"
+doi: "10.5281/zenodo.25316555"
+url: "https://doi.org/10.5281/zenodo.25316555"
+repository-code: "https://github.com/tejaa92/multi-site-decision-governance"
+license: "Apache-2.0"
+keywords:
+  - "multi-site decision governance"
+  - "ADIV"
+  - "decision traceability"
+  - "exception management"
+  - "Andon"
+  - "industrial IoT"
+  - "deployment planning"
+  - "rollout sequencing"
+  - "synthetic datasets"
+references:
+  - type: "dataset"
+    title: "ANDONLIFE-6000: A Synthetic Andon Event-Lifecycle Dataset for Exception-Management Research"
+    authors:
+      - given-names: "Surya Teja"
+        family-names: "Chayanam"
+        orcid: "https://orcid.org/0009-0006-1284-0770"
+    doi: "10.5281/zenodo.25312430"
+    url: "https://doi.org/10.5281/zenodo.25312430"
+  - type: "dataset"
+    title: "SYNDEPLOY-240: A Synthetic Multi-Site Industrial IoT Deployment Planning Dataset for Rollout Sequencing Research"
+    authors:
+      - given-names: "Surya Teja"
+        family-names: "Chayanam"
+        orcid: "https://orcid.org/0009-0006-1284-0770"
+    doi: "10.5281/zenodo.23648012"
+    url: "https://doi.org/10.5281/zenodo.23648012"
+preferred-citation:
+  type: "software"
+  title: "Multi-Site Decision Governance"
+  authors:
+    - given-names: "Surya Teja"
+      family-names: "Chayanam"
+      orcid: "https://orcid.org/0009-0006-1284-0770"
+  version: "0.1.1"
+  doi: "10.5281/zenodo.25316555"
+  url: "https://doi.org/10.5281/zenodo.25316555"
+  repository-code: "https://github.com/tejaa92/multi-site-decision-governance"
+  license: "Apache-2.0"
