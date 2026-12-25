@@ -1,0 +1,30 @@
+{
+  "synthetic_notice": "SYNTHETIC example. All plants, roles, identifiers, dates, thresholds, and values are invented.",
+  "boundary_id": "synthetic-boundary-001",
+  "boundary_version": 1,
+  "decision_type": "schedule change (synthetic)",
+  "site_scope": "synthetic plant A, line 1",
+  "zone": "approval_required",
+  "proposer": "synthetic planning system or planner",
+  "approver_role": "synthetic shift lead",
+  "stop_roles": [
+    "synthetic shift lead",
+    "synthetic safety role"
+  ],
+  "confidence_threshold": null,
+  "impact_limit": {
+    "unit": "synthetic units",
+    "value": 100
+  },
+  "evidence_required": [
+    "synthetic capacity check"
+  ],
+  "approval_time_limit_minutes": 60,
+  "verification_window_minutes": 480,
+  "effective_from": "2026-12-16T00:00:00Z",
+  "expires_at": null,
+  "review_date": "2027-01-01",
+  "owner_role": "synthetic operations manager",
+  "safety_rule": "human_approval_only",
+  "notes": "Synthetic only. Approval expiry escalates to a human and never authorizes execution."
+}
