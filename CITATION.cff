@@ -8,6 +8,7 @@ authors:
     orcid: "https://orcid.org/0009-0006-1284-0770"
 version: "0.1.2"
 date-released: "2026-12-24"
+doi: "10.5281/zenodo.25621126"
 repository-code: "https://github.com/tejaa92/multi-site-decision-governance"
 license: "Apache-2.0"
 keywords:
@@ -47,3 +48,4 @@ preferred-citation:
   version: "0.1.2"
   repository-code: "https://github.com/tejaa92/multi-site-decision-governance"
   license: "Apache-2.0"
+doi: "10.5281/zenodo.25621126"
