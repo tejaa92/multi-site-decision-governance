@@ -1,6 +1,6 @@
 {
   "synthetic_notice": "SYNTHETIC example. All plants, roles, identifiers, dates, thresholds, and values are invented.",
-  "boundary_id": "synthetic-boundary-001",
+  "boundary_id": "synthetic-boundary-002",
   "boundary_version": 1,
   "decision_type": "schedule change (synthetic)",
   "site_scope": "synthetic plant B, line 1",

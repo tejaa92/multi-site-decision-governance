@@ -1,0 +1,63 @@
+{
+  "synthetic_notice": "SYNTHETIC example. All plants, roles, identifiers, actions, outcomes, and values are invented.",
+  "record_id": "synthetic-record-002-modified",
+  "decision_type": "schedule change (synthetic)",
+  "site_scope": "synthetic plant A, line 1",
+  "created_at": "2026-12-16T08:00:00Z",
+  "authority": {
+    "proposer": "synthetic planning system",
+    "boundary_id": "synthetic-boundary-001",
+    "boundary_version": 1,
+    "allowed": true,
+    "checked_at": "2026-12-16T08:01:00Z",
+    "safety_relevant": false,
+    "execution_mode": "human_approval",
+    "evidence_refs": [
+      "synthetic-capacity-check-001"
+    ]
+  },
+  "disposition": {
+    "value": "modify",
+    "deciding_role": "synthetic shift lead",
+    "reason": "Synthetic reason: human reduced scope to one shift after capacity review.",
+    "approval_deadline": "2026-12-16T09:00:00Z",
+    "decided_at": "2026-12-16T08:15:00Z",
+    "decided_action": "Apply synthetic schedule change to line 1 for the next shift.",
+    "escalated_at": null,
+    "escalation_target_role": null
+  },
+  "implementation": {
+    "status": "completed",
+    "action_taken": "Apply synthetic schedule change to line 1 for the next shift.",
+    "implementing_role": "synthetic operator",
+    "implemented_at": "2026-12-16T08:30:00Z",
+    "deviation": null
+  },
+  "verification": {
+    "status": "pass",
+    "expected_outcome": "Synthetic output of 100 units during the verification window.",
+    "observed_outcome": "Synthetic output of 100 units recorded during the verification window.",
+    "verifier_role": "synthetic quality role",
+    "verified_at": "2026-12-16T16:00:00Z",
+    "closed": true,
+    "corrective_action": null,
+    "expected_value": 100,
+    "observed_value": 100,
+    "tolerance": 5,
+    "evidence_refs": [
+      "synthetic-output-count-001"
+    ]
+  },
+  "record_kind": "synthetic",
+  "recommendation": {
+    "original_action": "Apply synthetic schedule change to line 1 for the next two shifts.",
+    "confidence": 0.82,
+    "impact_estimate": "Synthetic impact estimate: 100 units in the verification window."
+  },
+  "stop": {
+    "used": false,
+    "role": null,
+    "at": null,
+    "reason": null
+  }
+}
