@@ -9,7 +9,7 @@ import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
-from validate import validate
+from validate import validate, cross_record_errors
 
 def load(rel):
     return json.loads((ROOT / rel).read_text(encoding="utf-8"))
@@ -167,6 +167,64 @@ class ValidatorTests(unittest.TestCase):
         r = copy.deepcopy(self.record)
         r["internal_note"] = "not allowed by schema"
         self.assertTrue(any("unexpected property" in e for e in self.validate_temp(r)))
+
+    # v0.1.2 local (unreleased) critique-driven rules
+    def test_numeric_verification_outside_tolerance_cannot_pass(self):
+        r = copy.deepcopy(self.record); r["verification"]["observed_value"] = 12
+        self.assertTrue(any("cannot pass" in e for e in self.validate_temp(r)))
+
+    def test_passed_verification_requires_evidence_refs(self):
+        r = copy.deepcopy(self.record); r["verification"]["evidence_refs"] = []
+        self.assertTrue(any("evidence_refs" in e for e in self.validate_temp(r)))
+
+    def test_separation_of_duties(self):
+        r = copy.deepcopy(self.record)
+        r["implementation"]["implementing_role"] = r["disposition"]["deciding_role"]
+        self.assertTrue(any("separation of duties" in e for e in self.validate_temp(r)))
+
+    def test_reject_requires_reason_and_decided_at(self):
+        r = copy.deepcopy(self.record)
+        r["disposition"].update(value="reject", reason=None, decided_at=None, decided_action=None)
+        r["implementation"].update(status="not_implemented", action_taken=None, implementing_role=None, implemented_at=None)
+        r["verification"].update(status="pending", observed_outcome=None, observed_value=None,
+                                 verifier_role=None, verified_at=None, closed=False, evidence_refs=[])
+        self.assertTrue(any("requires reason and decided_at" in e for e in self.validate_temp(r)))
+
+    def test_missing_fields_report_cleanly_without_crash(self):
+        for mutate in (lambda r: r.pop("created_at"), lambda r: r["disposition"].pop("deciding_role")):
+            r = copy.deepcopy(self.record); mutate(r)
+            self.assertTrue(self.validate_temp(r))
+
+    def test_modify_must_differ_from_original_recommendation(self):
+        r = copy.deepcopy(self.record); r["disposition"]["value"] = "modify"
+        self.assertTrue(any("original_action" in e for e in self.validate_temp(r)))
+
+    def test_synthetic_notice_conditional_on_record_kind(self):
+        r = copy.deepcopy(self.record); r["record_kind"] = "real"
+        self.assertTrue(any("synthetic_notice" in e for e in self.validate_temp(r)))
+        r = copy.deepcopy(self.record); del r["synthetic_notice"]
+        self.assertTrue(any("synthetic_notice" in e for e in self.validate_temp(r)))
+
+    def test_cross_record_boundary_scope_checked(self):
+        ok = cross_record_errors([ROOT / "examples/synthetic-plant-a-autonomy-boundary.json",
+                                  ROOT / "examples/synthetic-plant-a-decision-record.json"])
+        self.assertEqual(ok, [])
+        r = copy.deepcopy(self.record); r["authority"]["boundary_id"] = "synthetic-boundary-002"
+        with tempfile.NamedTemporaryFile("w", suffix=".json", encoding="utf-8", delete=False) as f:
+            json.dump(r, f); name = f.name
+        try:
+            errs = cross_record_errors([ROOT / "examples/synthetic-plant-b-autonomy-boundary.json", name])
+        finally:
+            pathlib.Path(name).unlink(missing_ok=True)
+        self.assertTrue(any("outside cited boundary scope" in e for e in errs))
+
+    def test_harder_examples_valid(self):
+        for name in ("synthetic-modified-recommendation.json",
+                     "synthetic-failed-verification-reopened.json",
+                     "synthetic-cross-site-conflict-escalated.json",
+                     "synthetic-plant-a-autonomy-boundary.json"):
+            self.assertEqual(validate(ROOT / "examples" / name), [], name)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
