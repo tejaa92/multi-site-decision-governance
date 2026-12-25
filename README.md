@@ -96,7 +96,7 @@ Apache License 2.0. See `LICENSE`. Copyright 2026 Surya Teja Chayanam.
 
 If you use this software, please cite it as:
 
-> Chayanam, Surya Teja (2026). *Multi-Site Decision Governance* (Version 0.1.2) [Software]. Zenodo. https://doi.org/10.5281/zenodo.25316554
+> Chayanam, Surya Teja (2026). *Multi-Site Decision Governance* (Version 0.1.2) [Software]. Zenodo. https://doi.org/10.5281/zenodo.25621126
 
 Author ORCID: [0009-0006-1284-0770](https://orcid.org/0009-0006-1284-0770)
 
@@ -107,8 +107,8 @@ Author ORCID: [0009-0006-1284-0770](https://orcid.org/0009-0006-1284-0770)
   version   = {0.1.2},
   year      = {2026},
   publisher = {Zenodo},
-  doi       = {10.5281/zenodo.25316554},
-  url       = {https://doi.org/10.5281/zenodo.25316554}
+  doi       = {10.5281/zenodo.25621126},
+  url       = {https://doi.org/10.5281/zenodo.25621126}
 }
 ```
 
