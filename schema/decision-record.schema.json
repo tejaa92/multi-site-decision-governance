@@ -5,7 +5,6 @@
   "type": "object",
   "additionalProperties": false,
   "required": [
-    "synthetic_notice",
     "record_id",
     "decision_type",
     "site_scope",
@@ -13,7 +12,10 @@
     "authority",
     "disposition",
     "implementation",
-    "verification"
+    "verification",
+    "record_kind",
+    "recommendation",
+    "stop"
   ],
   "properties": {
     "synthetic_notice": {
@@ -211,7 +213,11 @@
         "verifier_role",
         "verified_at",
         "closed",
-        "corrective_action"
+        "corrective_action",
+        "expected_value",
+        "observed_value",
+        "tolerance",
+        "evidence_refs"
       ],
       "properties": {
         "status": {
@@ -249,6 +255,101 @@
           "type": "boolean"
         },
         "corrective_action": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "expected_value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "observed_value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "tolerance": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "record_kind": {
+      "enum": [
+        "synthetic",
+        "real"
+      ]
+    },
+    "recommendation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "original_action",
+        "confidence",
+        "impact_estimate"
+      ],
+      "properties": {
+        "original_action": {
+          "type": "string",
+          "minLength": 1
+        },
+        "confidence": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "impact_estimate": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "stop": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "used",
+        "role",
+        "at",
+        "reason"
+      ],
+      "properties": {
+        "used": {
+          "type": "boolean"
+        },
+        "role": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "reason": {
           "type": [
             "string",
             "null"
